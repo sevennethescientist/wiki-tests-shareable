@@ -1,0 +1,132 @@
+body {
+    display: grid;
+    place-content: center;
+    min-height: 100vh;
+}
+
+.deck-card {
+    height: 300px;
+    width: 200px;
+    background-image: url('https://hellmaiden.wiki.gg/images/Wayfinder.png?429657=&format=original');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.tilting-card-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    border: 3px solid hotpink;
+    position: relative;
+}
+
+.tilting-card-content {
+    --perspective: 500px;
+    --rotationX: 0;
+    --rotationY: 0;
+    --angle: 15deg;
+
+
+    /* ranges from right to left, up to down*/
+    grid-column: 1/-1;
+    grid-row: 1/-1;
+
+    display: grid;
+    place-content: center;
+    text-align: center;
+    /* box-shadow: 0px 0px 10px #888888; */
+    /* padding: 0.5rem; */
+    /* aspect-ratio: 1/2; TODO Should be changed for card size! */
+    /* background-image: url('https://hellmaiden.wiki.gg/images/Wayfinder.png?429657=&format=original'); */
+    background-size: contain;
+
+    transform: 
+        perspective(var(--perspective))
+        rotateX(var(--rotationX))
+        rotateY(var(--rotationY));
+    transition: transform 350ms ease;
+}
+
+.mouse-position-tracker {
+    position: absolute;
+    inset: 0; /* TODO Research */
+    /* background: blue; */
+    opacity: .2;
+    /* outline: 3px solid purple; */
+    z-index: 2;
+}
+
+.mouse-position-tracker:nth-child(1):hover ~  .tilting-card-content {
+    --rotationX: var(--angle);
+    --rotationY: calc(var(--angle) * -1);
+}
+
+.mouse-position-tracker:nth-child(2):hover ~  .tilting-card-content {
+    --rotationX: var(--angle);
+}
+
+.mouse-position-tracker:nth-child(3):hover ~  .tilting-card-content {
+    --rotationX: var(--angle);
+    --rotationY: var(--angle);
+}
+
+.mouse-position-tracker:nth-child(4):hover ~  .tilting-card-content {
+    --rotationY: calc(var(--angle) * -1);
+}
+
+/* five not needed, doesn't do anything */
+/* .mouse-position-tracker:nth-child(5):hover ~  .tilting-card-content {
+    --rotationX: 15deg;
+} */
+
+.mouse-position-tracker:nth-child(6):hover ~  .tilting-card-content {
+    --rotationY: var(--angle);
+}   
+
+.mouse-position-tracker:nth-child(7):hover ~  .tilting-card-content {
+    --rotationX: calc(var(--angle) * -1);
+    --rotationY: calc(var(--angle) * -1);
+}
+
+.mouse-position-tracker:nth-child(8):hover ~  .tilting-card-content {
+    --rotationX: calc(var(--angle) * -1);
+}
+
+.mouse-position-tracker:nth-child(9):hover ~  .tilting-card-content {
+    --rotationX: calc(var(--angle) * -1);
+    --rotationY: var(--angle);
+}
+
+/* highlights first, fourth and seventh mouse trackers.*/
+.mouse-position-tracker:nth-of-type(3n - 2) {
+    /* background: yellow; */
+    grid-column: 1/2;
+}
+
+/* highlights second, fifth and eigth mouse trackers.*/
+.mouse-position-tracker:nth-of-type(3n - 1) {
+    /* background: green; */
+    grid-column: 2/3;
+}
+
+/* highlights third, sixth and ninth mouse trackers.*/
+.mouse-position-tracker:nth-of-type(3n) {
+    /* background: red; */
+    grid-column: 3/4;
+}
+
+/* 1-3 */
+.mouse-position-tracker:nth-child(n + 1):nth-child(-n + 3) {
+    grid-row: 1/2;
+}
+
+/* 4-6 */
+.mouse-position-tracker:nth-child(n + 4):nth-child(-n + 6) {
+    grid-row: 2/3;
+}
+
+/* 7-9*/
+.mouse-position-tracker:nth-child(n + 7):nth-child(-n + 9) {
+    grid-row: 3/4;
+}
